@@ -1,0 +1,111 @@
+npm init -y
+npm install @playwright/test
+
+
+2️⃣ Project Structure Example
+arduino
+Copy
+Edit
+tests/
+  login.spec.js
+pages/
+  loginPage.js
+  homePage.js
+playwright.config.js
+
+
+
+===
+✅ Notes:
+Selectors might need adjusting. Marktplaats uses dynamic selectors and anti-bot measures; Playwright’s locator() with text or placeholder is more reliable than strict IDs or classes.
+
+Headless Mode: Disable headless in playwright.config.js for debugging:
+
+javascript
+Copy
+Edit
+use: {
+  headless: false,
+}
+Cookies / Captcha: Marktplaats sometimes uses captchas after multiple login attempts. You’ll need session persistence or human-in-the-loop handling if that occurs.
+
+==
+
+
+how to run and get report:
+
+npm init -y
+npm install @playwright/test dotenv
+npx playwright install
+
+--
+===
+ Make Sure Everything Is Installed
+If you haven’t already:
+
+bash
+Copy
+Edit
+npm init -y
+npm install @playwright/test dotenv
+npx playwright install
+✅ 2️⃣ Set Up Project Files
+Make sure you have:
+
+playwright.config.js
+
+.env file with your credentials:
+
+ini
+Copy
+Edit
+MP_USERNAME=your-email@example.com
+MP_PASSWORD=yourpassword
+Your test files in the tests/ folder.
+
+✅ 3️⃣ Run Playwright Test Command
+Use this command to execute your tests:
+
+bash
+Copy
+Edit
+npx playwright test
+✅ 4️⃣ Optional: Run a Specific Test File
+For example, just login.spec.js:
+
+bash
+Copy
+Edit
+npx playwright test tests/login.spec.js
+✅ 5️⃣ Optional: Show Browser (Headless False)
+If headless is set to true in playwright.config.js and you want to override it:
+
+bash
+Copy
+Edit
+npx playwright test --headed
+✅ 6️⃣ View Report After Running
+Generate a report:
+
+bash
+Copy
+Edit
+npx playwright show-report
+
+
+
+=========*******-======
+Details about Page object model.
+In the test cscript code when pass page.
+Playwright use this page instance to create a new page.
+
+and then when we start doing 
+
+const loginpage = new LoginPage (page)====?>> here we pass the test('Login and search by location', async ({ page }) =>  to the LoinPage class.
+
+Now login page can use same browser page to do the required task to be done 
+this page.goto.async() etc.
+
+
+====
+1.npx playwright install
